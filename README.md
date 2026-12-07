@@ -1,24 +1,44 @@
-
 <div align="center">
 
-  <h2>
-    <span style="color:#168AAD;">🌊 LISAA</span>
-    <span> — UNDER DEVELOPMENT</span>
-  </h2>
+<table>
+<tr>
+<td align="center" width="700">
 
-  <h3>⚙️ Lisaa está aprendiendo y mejorando su motor</h3>
+# 🌊 <span style="color:#168AAD;">LISAA</span>
 
-  <p>
-    Por favor, ten paciencia. Estoy trabajando en nuevas mejoras
-    para volver mucho más recargada, inteligente y preparada.
-  </p>
+### ⚙️ UNDER DEVELOPMENT
 
-  <p>
-    <strong>🔵 Learning · Building · Evolving</strong>
-  </p>
+---
 
-  <p>
-    ⏳ <em>Thanks for your patience. I'll be back soon!</em>
-  </p>
+### 🚀 Lisaa está evolucionando
+
+Actualmente estoy reconstruyendo y optimizando mi motor para ofrecer una experiencia mucho más potente, inteligente y preparada para nuevos desafíos.
+
+<br>
+
+### 🔹 Estado actual
+
+🧠 **Learning**  
+⚙️ **Building**  
+🌱 **Evolving**
+
+<br>
+
+> 💡 Cada mejora, cada ajuste y cada nueva funcionalidad forman parte de una versión más rápida, más inteligente y más eficiente.
+
+<br>
+
+### ⏳ Gracias por tu paciencia
+
+*I'm working on something better.*  
+*I'll be back soon.*
+
+---
+
+**🌊 LISAA • Next Generation**
+
+</td>
+</tr>
+</table>
 
 </div>
