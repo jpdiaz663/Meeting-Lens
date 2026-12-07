@@ -7,7 +7,9 @@ import type { AudioCaptureControls } from "./use-audio-capture";
 import type { AudioCaptureState } from "./types";
 import { VoiceSession } from "./VoiceSession";
 
-type CaptureControls = Pick<AudioCaptureControls, "snapshot" | "start" | "stop">;
+type CaptureControls = Pick<AudioCaptureControls, "snapshot" | "stop"> & {
+  start: (identity: { readonly name: string; readonly role: string }) => Promise<void>;
+};
 
 const statusText: Record<AudioCaptureState, string> = {
   idle: "No meeting detected.",
@@ -37,7 +39,7 @@ export function CapturePanel({ capture }: CapturePanelProps) {
       return;
     }
 
-    void capture.start();
+    void capture.start({ name: name.trim(), role: role.trim() });
   }
 
   return (

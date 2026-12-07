@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import type { AudioChunk } from "../audio-capture/types";
 import { TranscriptionSession } from "./transcription-session";
-import type { TranscriptionSnapshot } from "./types";
+import type { MeetingIdentity, TranscriptionSnapshot, VocabularyConfiguration } from "./types";
 import { WhistleTranscriptionProvider } from "./whistle-provider";
 
 const idleSnapshot: TranscriptionSnapshot = {
   state: "idle",
   lines: [],
+  segment: null,
   pending: "",
   failure: null,
 };
 
 export type TranscriptionControls = {
   snapshot: TranscriptionSnapshot;
-  start: () => Promise<void>;
+  start: (identity?: MeetingIdentity, configuration?: VocabularyConfiguration) => Promise<void>;
   push: (chunk: AudioChunk) => void;
   stop: () => Promise<void>;
 };
@@ -34,13 +35,13 @@ export function useTranscription(): TranscriptionControls {
 
   useEffect(() => {
     return () => {
-      void session.stop();
+      void session.cancel();
     };
   }, [session]);
 
   return {
     snapshot,
-    start: () => session.start(),
+    start: (identity, configuration) => session.start(identity, configuration),
     push: (chunk) => {
       session.push(chunk);
     },

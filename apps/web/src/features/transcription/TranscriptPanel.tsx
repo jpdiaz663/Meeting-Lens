@@ -20,7 +20,10 @@ export function TranscriptPanel({ transcription, audioStatusLabel = null }: Tran
   const { snapshot } = transcription;
   const logRef = useRef<HTMLDivElement>(null);
   const [pinned, setPinned] = useState(true);
-  const hasText = snapshot.lines.length > 0 || snapshot.pending.trim().length > 0;
+  const pendingText = snapshot.pending.trim();
+  const segment = snapshot.segment;
+  const segmentText = segment?.text.trim() ?? "";
+  const hasText = snapshot.lines.length > 0 || segmentText.length > 0 || pendingText.length > 0;
 
   useLayoutEffect(() => {
     const log = logRef.current;
@@ -30,7 +33,7 @@ export function TranscriptPanel({ transcription, audioStatusLabel = null }: Tran
     }
 
     log.scrollTop = log.scrollHeight;
-  }, [snapshot.lines, snapshot.pending, pinned]);
+  }, [snapshot.lines, snapshot.segment, snapshot.pending, pinned]);
 
   function followScroll(): void {
     const log = logRef.current;
@@ -95,16 +98,28 @@ export function TranscriptPanel({ transcription, audioStatusLabel = null }: Tran
             <>
               {snapshot.lines.map((line) => (
                 <article key={line.id} className="utterance">
-                  <p>{line.text}</p>
+                  <p>{line.correction?.text ?? line.text}</p>
+                  {line.correction !== undefined && (
+                    <p className="utterance-original">
+                      <span className="utterance-original-label">Original</span>
+                      {line.text}
+                    </p>
+                  )}
                 </article>
               ))}
-              {snapshot.pending.trim().length > 0 && (
-                <article className="utterance pending">
-                  <p className="utterance-marker">
-                    <PendingIcon />
-                    <span className="visually-hidden">Provisional</span>
+              {segment !== null && (segmentText.length > 0 || pendingText.length > 0) && (
+                <article key={segment.id} className={pendingText.length > 0 ? "utterance pending" : "utterance"}>
+                  {pendingText.length > 0 && (
+                    <p className="utterance-marker">
+                      <PendingIcon />
+                      <span className="visually-hidden">Provisional</span>
+                    </p>
+                  )}
+                  <p>
+                    {segmentText.length > 0 && <span className="utterance-confirmed">{segment.text.trim()}</span>}
+                    {segmentText.length > 0 && pendingText.length > 0 ? " " : null}
+                    {pendingText.length > 0 && <span className="utterance-suffix">{pendingText}</span>}
                   </p>
-                  <p>{snapshot.pending}</p>
                 </article>
               )}
             </>

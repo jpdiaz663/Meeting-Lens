@@ -6,6 +6,7 @@ import type { TranscriptionSnapshot } from "./types";
 const idle: TranscriptionSnapshot = {
   state: "idle",
   lines: [],
+  segment: null,
   pending: "",
   failure: null,
 };
@@ -18,7 +19,8 @@ describe("TranscriptPanel", () => {
           snapshot: {
             ...idle,
             state: "partial",
-            lines: [{ id: 1, text: "Can you review the pull request?" }],
+            lines: [{ id: 1, text: "Good morning." }],
+            segment: { id: 2, text: "Can you review the pull request?" },
             pending: "before",
           },
         }}
@@ -27,11 +29,14 @@ describe("TranscriptPanel", () => {
 
     expect(screen.getByRole("heading", { name: "Transcript" })).toBeTruthy();
     expect(screen.queryByText("Audio stopped coming in.")).toBeNull();
-    expect(screen.getByText("Can you review the pull request?")).toBeTruthy();
+    expect(screen.getByText("Good morning.")).toBeTruthy();
+    const openSegment = document.querySelector(".utterance.pending");
+    expect(openSegment?.textContent).toContain("Can you review the pull request?");
+    expect(openSegment?.textContent).toContain("before");
+    expect(document.querySelectorAll(".utterance")).toHaveLength(2);
     expect(screen.getByRole("log")).toBeTruthy();
     expect(screen.getByText("Provisional")).toBeTruthy();
     expect(document.querySelector(".utterance.pending svg")).toBeTruthy();
-    expect(screen.getByText("before")).toBeTruthy();
     expect(screen.getByRole("status").textContent).toContain("Provisional");
   });
 
@@ -66,6 +71,44 @@ describe("TranscriptPanel", () => {
 
     expect(screen.getByText("hello")).toBeTruthy();
     expect(screen.getByRole("alert").textContent).toContain("Transcription stopped.");
+  });
+
+  it("shows a corrected phrase and keeps the original transcript visible", () => {
+    render(
+      <TranscriptPanel
+        transcription={{
+          snapshot: {
+            ...idle,
+            state: "finalized",
+            lines: [
+              {
+                id: 1,
+                text: "Ask Ruis",
+                correction: {
+                  text: "Ask Ruiz",
+                  spans: [
+                    {
+                      start: 4,
+                      end: 8,
+                      original: "Ruis",
+                      replacement: "Ruiz",
+                      probability: 0.2,
+                      distance: 1,
+                    },
+                  ],
+                },
+              },
+            ],
+          },
+        }}
+      />,
+    );
+
+    const corrected = screen.getByText("Ask Ruiz");
+    const original = screen.getByText("Ask Ruis");
+    expect(corrected.compareDocumentPosition(original) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(original.className).toBe("utterance-original");
+    expect(screen.getByText("Original")).toBeTruthy();
   });
 
   it("follows new phrases and stays put when the reader moves upward", () => {

@@ -36,7 +36,7 @@ describe("CapturePanel", () => {
     fillIdentity();
     fireEvent.click(screen.getByRole("button", { name: "Start capture" }));
 
-    expect(capture.start).toHaveBeenCalledOnce();
+    expect(capture.start).toHaveBeenCalledWith({ name: "Ana Ruiz", role: "Engineer" });
   });
 
   it("shows a permission failure and lets the user retry", () => {
