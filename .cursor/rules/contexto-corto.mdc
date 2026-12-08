@@ -1,0 +1,18 @@
+---
+description: Evitar que cada mensaje reenvíe historial, skills y herramientas de más
+alwaysApply: true
+---
+
+# Contexto corto
+
+Cada mensaje reenvía el hilo completo. Trabaja con lo que ya está en el chat.
+
+- Un resumen, una aclaración, un texto para el ticket o el paso siguiente se responde con el contexto actual. No releas el repositorio, no abras el navegador y no vuelvas a leer una skill que ya vino en el mensaje.
+- No vuelvas a traer un ticket, una página o un archivo ya leído en este chat, salvo que el usuario diga que cambió.
+- No lances subagentes ni recorras el proyecto para orientarte si la pregunta ya trae el dato. Lee solo el tramo que hace falta.
+- Si el pedido es otro ticket u otro tema, dilo en una frase y pide un chat nuevo antes de usar herramientas.
+- No copies normas, skills ni el historial en la respuesta.
+
+Ejemplo. Después de analizar un incidente, el usuario pide «en resumen»: responde el resumen. No abras ServiceNow ni el código.
+
+Ejemplo. En ese mismo hilo aparece otro incidente: «Esto es otro ticket. Ábrelo en un chat nuevo para no reenviar este hilo.» Detente ahí.

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import SplitFlapText from "@/components/SplitFlapText";
+import { FailureNotice } from "../../ui/FailureNotice";
 import { EarIcon } from "../../ui/icons";
 import { MessageAlert } from "../../ui/MessageAlert";
 import type { AudioCaptureControls } from "./use-audio-capture";
@@ -44,7 +45,7 @@ export function CapturePanel({ capture }: CapturePanelProps) {
 
   return (
     <>
-      {!busy && !interrupted && (
+      {!busy && !interrupted && snapshot.state !== "error" && (
         <div className="status" role="status">
           {snapshot.state === "idle" ? (
             <SplitFlapText
@@ -123,11 +124,12 @@ export function CapturePanel({ capture }: CapturePanelProps) {
         </form>
       )}
       {snapshot.failure !== null && !interrupted && (
-        <section className="alert" role="alert">
-          <p>{snapshot.failure.summary}</p>
-          <p>{snapshot.failure.impact}</p>
-          <p>{snapshot.failure.action}</p>
-        </section>
+        <FailureNotice
+          status={snapshot.state === "error" ? statusText.error : undefined}
+          summary={snapshot.failure.summary}
+          impact={snapshot.failure.impact}
+          action={snapshot.failure.action}
+        />
       )}
     </>
   );

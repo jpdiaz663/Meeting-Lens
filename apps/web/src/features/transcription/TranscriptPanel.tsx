@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { FailureNotice } from "../../ui/FailureNotice";
 import { ArrowDownIcon, PendingIcon, WaitingIcon } from "../../ui/icons";
 import type { TranscriptionControls } from "./use-transcription";
 import { isPinnedToLatest } from "./scroll-follow";
@@ -132,11 +133,11 @@ export function TranscriptPanel({ transcription, audioStatusLabel = null }: Tran
         )}
       </div>
       {snapshot.failure !== null && (
-        <section className="alert" role="alert">
-          <p>{snapshot.failure.summary}</p>
-          <p>{snapshot.failure.impact}</p>
-          <p>{snapshot.failure.action}</p>
-        </section>
+        <FailureNotice
+          summary={snapshot.failure.summary}
+          impact={snapshot.failure.impact}
+          action={snapshot.failure.action}
+        />
       )}
     </section>
   );
