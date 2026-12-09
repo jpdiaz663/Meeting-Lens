@@ -29,3 +29,5 @@ El original queda en un recuadro a la derecha. En una ventana estrecha, el recua
 - Vite empaqueta el worker y el WASM. El build con Node.js 20.19 no pidió Node.js 22.
 - Firefox no está validado por la biblioteca. La prueba del motor se hizo en Chrome.
 - GPT-Live-Transcribe no se instaló. La reserva sigue sin usarse hasta probar audio mezclado de una reunión real.
+
+Se probó cerrar frases con un detector de energía y transcribir cada frase una sola vez. Funciona y el costo deja de crecer con la reunión, pero el texto solo aparece después de la pausa. Esa versión se revirtió. La guía para retomarla está en `docs/experimental-speech-segmentation.md`.
